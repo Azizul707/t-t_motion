@@ -125,6 +125,7 @@ export default function HomePage() {
                 </a>
                 <Link
                   href="/portfolio"
+                  prefetch={false}
                   className="btn-secondary w-full sm:w-auto"
                 >
                   See samples
@@ -234,7 +235,11 @@ export default function HomePage() {
             ))}
           </div>
           <Reveal className="mt-10">
-            <Link href="/portfolio" className="btn-secondary w-full sm:w-auto">
+            <Link
+              href="/portfolio"
+              prefetch={false}
+              className="btn-secondary w-full sm:w-auto"
+            >
               View portfolio
             </Link>
           </Reveal>
@@ -292,7 +297,11 @@ export default function HomePage() {
             ))}
           </div>
           <Reveal className="mt-10">
-            <Link href="/pricing" className="btn-secondary w-full sm:w-auto">
+            <Link
+              href="/pricing"
+              prefetch={false}
+              className="btn-secondary w-full sm:w-auto"
+            >
               See pricing
             </Link>
           </Reveal>

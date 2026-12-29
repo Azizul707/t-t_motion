@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,6 +22,7 @@ export function Header() {
       <div className="container-site flex h-[68px] items-center justify-between gap-4">
         <Link
           href="/"
+          prefetch={false}
           className="inline-flex min-h-[44px] items-center gap-2.5 text-text no-underline"
           onClick={() => setMenuOpen(false)}
         >
@@ -48,6 +49,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={false}
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 text-sm font-medium transition-colors ${
                   active ? "text-gold" : "text-muted hover:text-text"
@@ -110,7 +112,7 @@ export function Header() {
 
       <AnimatePresence initial={false}>
         {menuOpen && (
-          <motion.div
+          <m.div
             key="mobile-menu"
             id="mobile-menu"
             initial={reduced ? false : { opacity: 0, y: -8 }}
@@ -129,6 +131,7 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={false}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
                     className={`flex min-h-[44px] items-center rounded-xl px-3 text-base font-medium transition-transform active:scale-[0.98] ${
@@ -151,7 +154,7 @@ export function Header() {
                 Message us
               </a>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

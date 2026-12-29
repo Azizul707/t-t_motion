@@ -8,7 +8,7 @@ export default function NotFound() {
           Page not found
         </h1>
         <div className="mt-8">
-          <Link href="/" className="btn-primary w-full sm:w-auto">
+          <Link href="/" prefetch={false} className="btn-primary w-full sm:w-auto">
             Go to Home
           </Link>
         </div>

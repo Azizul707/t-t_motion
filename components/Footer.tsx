@@ -9,6 +9,7 @@ export function Footer() {
         <div className="flex flex-col gap-3">
           <Link
             href="/"
+            prefetch={false}
             className="inline-flex min-h-[44px] w-fit items-center gap-2.5 text-text no-underline"
           >
             <Image
@@ -33,6 +34,7 @@ export function Footer() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
               className="inline-flex min-h-[44px] items-center text-base text-muted transition-colors hover:text-gold"
             >
               {item.label}

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
 export interface FaqItem {
@@ -80,7 +80,7 @@ function FaqRow({ item }: { item: FaqItem }) {
 
       {/* Native <details> keeps answer readable if JS fails; motion animates height/opacity when JS runs */}
       {isDetailsOpen ? (
-        <motion.div
+        <m.div
           initial={reduced ? false : { height: 0, opacity: 0 }}
           animate={
             open
@@ -98,7 +98,7 @@ function FaqRow({ item }: { item: FaqItem }) {
           <div className="border-t border-border/60 px-5 py-4 text-base text-muted md:px-6">
             {item.answer}
           </div>
-        </motion.div>
+        </m.div>
       ) : (
         <div className="border-t border-border/60 px-5 py-4 text-base text-muted md:px-6">
           {item.answer}

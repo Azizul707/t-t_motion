@@ -20,10 +20,14 @@ export function VideoCard({
   showTitle = true,
 }: VideoCardProps) {
   const id = useId();
+  const cardRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
   const [failed, setFailed] = useState(false);
   const [shouldAutoPlay, setShouldAutoPlay] = useState(hero);
+  const [nearViewport, setNearViewport] = useState(hero);
+
+  const posterSrc = src.replace(/\.mp4$/i, "-poster.jpg");
 
   useEffect(() => {
     if (!hero) return;
@@ -39,6 +43,26 @@ export function VideoCard({
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, [hero]);
+
+  useEffect(() => {
+    if (hero || nearViewport) return;
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setNearViewport(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hero, nearViewport]);
 
   useEffect(() => {
     const onOtherPlay = (event: Event) => {
@@ -81,7 +105,7 @@ export function VideoCard({
   const mediaSrc = hero ? src : `${src}#t=0.1`;
 
   return (
-    <figure className="flex flex-col">
+    <figure ref={cardRef} className="flex flex-col">
       <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-border bg-surface">
         <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-full border border-gold/50 bg-bg/85 px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-gold">
           SAMPLE
@@ -109,6 +133,7 @@ export function VideoCard({
             <video
               ref={videoRef}
               src={mediaSrc}
+              poster={posterSrc}
               aria-label={`${title} sample ad video`}
               autoPlay={shouldAutoPlay}
               muted={muted}
@@ -165,10 +190,11 @@ export function VideoCard({
           <video
             ref={videoRef}
             src={mediaSrc}
+            poster={posterSrc}
             aria-label={`${title} sample ad video`}
             controls
             playsInline
-            preload="metadata"
+            preload={nearViewport ? "metadata" : "none"}
             onPlay={notifyPlay}
             onError={() => setFailed(true)}
             className="h-full w-full object-cover"

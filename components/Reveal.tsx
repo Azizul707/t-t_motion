@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 interface RevealProps {
@@ -10,6 +10,28 @@ interface RevealProps {
   hero?: boolean;
 }
 
+type RevealCallback = (entry: IntersectionObserverEntry) => void;
+
+const callbacks = new WeakMap<Element, RevealCallback>();
+let sharedObserver: IntersectionObserver | null = null;
+
+function getSharedObserver(): IntersectionObserver | null {
+  if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
+    return null;
+  }
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          callbacks.get(entry.target)?.(entry);
+        }
+      },
+      { threshold: 0.01 }
+    );
+  }
+  return sharedObserver;
+}
+
 export function Reveal({
   children,
   className,
@@ -17,11 +39,10 @@ export function Reveal({
   hero = false,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: "some" });
   const reduced = useReducedMotion();
   const [stage, setStage] = useState<"idle" | "hidden" | "shown">("idle");
 
-  // Hero elements animate on client mount after hydration so static HTML stays opacity: 1.
+  // Hero elements animate once on client mount after hydration so static HTML stays opacity: 1.
   useEffect(() => {
     if (!hero || reduced) return;
     let raf1 = 0;
@@ -38,25 +59,34 @@ export function Reveal({
     };
   }, [hero, reduced]);
 
-  // Below-the-fold elements hide only on the client when below the initial viewport,
-  // ensuring exported static HTML never contains opacity: 0.
+  // Below-the-fold reveals share a single IntersectionObserver (no forced layout reads).
   useEffect(() => {
-    if (hero || reduced || stage !== "idle") return;
+    if (hero || reduced) return;
     const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.top > window.innerHeight * 0.95) {
-      setStage("hidden");
-    }
-  }, [hero, reduced, stage]);
+    const observer = getSharedObserver();
+    if (!el || !observer) return;
 
-  // Reveal once scrolled into view (or immediately if user enabled reduced motion).
-  useEffect(() => {
-    if (hero || stage !== "hidden") return;
-    if (reduced || inView) {
-      setStage("shown");
-    }
-  }, [hero, reduced, inView, stage]);
+    let armed = false;
+    const onIntersect: RevealCallback = (entry) => {
+      if (entry.isIntersecting || entry.boundingClientRect.top <= 0) {
+        if (armed) {
+          setStage("shown");
+        }
+        callbacks.delete(el);
+        observer.unobserve(el);
+      } else if (!armed) {
+        armed = true;
+        setStage("hidden");
+      }
+    };
+
+    callbacks.set(el, onIntersect);
+    observer.observe(el);
+    return () => {
+      callbacks.delete(el);
+      observer.unobserve(el);
+    };
+  }, [hero, reduced]);
 
   const target =
     stage === "hidden" && !reduced
@@ -69,7 +99,7 @@ export function Reveal({
       : { duration: 0 };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={className}
       initial={false}
@@ -77,6 +107,6 @@ export function Reveal({
       transition={transition}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
