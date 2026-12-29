@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #060606;
+  --color-surface: #121211;
+  --color-border: #2A261D;
+  --color-gold: #E6C272;
+  --color-text: #F5F1E8;
+  --color-muted: #B8B2A6;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #060606;
+    color: #F5F1E8;
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #060606;
+    color: #F5F1E8;
+    font-family: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E6C272;
+    outline-offset: 2px;
+  }
+}
+
+.container-site {
+  width: 100%;
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+.bg-gold-gradient {
+  background-image: linear-gradient(135deg, #B48B42, #FAE596, #B48B42);
+}
+
+.text-gold-gradient {
+  background-image: linear-gradient(135deg, #B48B42, #FAE596, #B48B42);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  background-image: linear-gradient(135deg, #B48B42, #FAE596, #B48B42);
+  color: #060606;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  background-color: #121211;
+  border: 1px solid #2A261D;
+  color: #F5F1E8;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: #E6C272;
+}
