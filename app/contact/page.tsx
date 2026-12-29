@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 
@@ -52,7 +53,21 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 2. What to write in your message */}
+      {/* 2. Contact form (Google Sheet backend) */}
+      <section className="border-t border-border/60 py-16 md:py-28">
+        <div className="container-site max-w-3xl">
+          <Reveal>
+            <h2 className="text-[28px] leading-[1.2] font-bold tracking-tight text-text md:text-[40px]">
+              Send a message
+            </h2>
+            <div className="mt-8">
+              <ContactForm />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 3. What to write in your message */}
       <section className="border-t border-border/60 py-16 md:py-28">
         <div className="container-site max-w-3xl">
           <Reveal>
@@ -73,7 +88,7 @@ export default function ContactPage() {
               ))}
             </ol>
 
-            {/* 3. Facebook page link */}
+            {/* 4. Facebook page link */}
             <div className="mt-10">
               <a
                 href={site.facebook}

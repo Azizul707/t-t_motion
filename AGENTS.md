@@ -13,7 +13,7 @@
 - Never add fake clients, logos, testimonials, reviews, ratings, numbers or results.
 - Every portfolio video shows a visible "SAMPLE" label and "Not client work".
 - No hype words: best, guaranteed, viral, boost sales, 10x, world class.
-- Do not add pages, forms, a database, a CMS, popups or chat widgets.
+- Do not add pages, a database, a CMS, popups or chat widgets. (Exception approved by owner: contact form on `/contact` using a Google Sheets Apps Script Web App.)
 - Do not invent prices, delivery times, payment methods, phone numbers or emails.
 - If information is missing, ask. Do not guess.
 

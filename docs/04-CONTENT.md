@@ -173,6 +173,21 @@ H1: Message us
 Text: The fastest way to reach us is Messenger.
 Button: Open Messenger
 
+### Contact form
+H2: Send a message
+- Name
+- Phone, WhatsApp or Facebook page
+- What you sell
+- How many videos
+- Product photo link (optional)
+  Helper: Or send product photos on Messenger.
+- Message (optional)
+Button: Send message
+Sending: Sending...
+Success: Message sent. We will reply soon.
+Error: Could not send right now. Please message us on Messenger.
+Not configured: Form is not connected yet. Please message us on Messenger.
+
 ### In your message, tell us
 1. What you sell
 2. How many videos you want

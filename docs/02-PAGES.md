@@ -37,5 +37,6 @@ Routes: `/`, `/services`, `/portfolio`, `/pricing`, `/contact`, and a simple 404
 
 ## Contact `/contact`
 1. Messenger button
-2. What to write in your message
-3. Facebook page link
+2. Contact form (sends to Google Sheet via Apps Script Web App)
+3. What to write in your message
+4. Facebook page link

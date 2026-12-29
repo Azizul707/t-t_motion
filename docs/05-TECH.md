@@ -3,7 +3,8 @@
 ## Stack
 - Next.js (App Router), TypeScript, Tailwind CSS, `motion`. Use current stable versions.
 - Static export only: `output: 'export'`, `images: { unoptimized: true }`.
-- No API routes, server actions, database or environment secrets.
+- No API routes, server actions, database or private server secrets.
+- Contact form posts to a public Google Apps Script Web App URL via `NEXT_PUBLIC_CONTACT_SHEET_URL` (script source in `google-apps-script/Code.gs`).
 
 ## Structure
 ```
