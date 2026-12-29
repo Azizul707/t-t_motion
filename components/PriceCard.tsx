@@ -17,7 +17,7 @@ export function PriceCard({
 }: PriceCardProps) {
   return (
     <div
-      className={`flex flex-col rounded-2xl border bg-surface p-6 md:p-7 ${
+      className={`card-hover flex h-full flex-col rounded-2xl border bg-surface p-6 md:p-7 ${
         highlight ? "border-gold/60" : "border-border"
       }`}
     >

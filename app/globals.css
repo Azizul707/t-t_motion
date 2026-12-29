@@ -16,6 +16,7 @@
     color: #F5F1E8;
     font-size: 16px;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -76,6 +77,7 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 0.2s ease-out;
 }
 
 .btn-secondary {
@@ -94,8 +96,98 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 0.2s ease-out, border-color 0.2s ease-out;
 }
 
-.btn-secondary:hover {
-  border-color: #E6C272;
+.card-hover {
+  transition: transform 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: #E6C272;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(230, 194, 114, 0.45);
+  }
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.card-hover:active {
+  transform: scale(0.98);
+}
+
+/* One slow gold shine on the primary hero button only */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%);
+  animation: ttmotion-shine 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ttmotion-shine {
+  0%,
+  65% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  92% {
+    transform: translateX(140%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .card-hover {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .card-hover:hover,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .card-hover:active {
+    transform: none !important;
+  }
+
+  .btn-shine::after {
+    display: none !important;
+    animation: none !important;
+  }
 }

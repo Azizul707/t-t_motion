@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import { BottomBar } from "@/components/BottomBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MotionProvider } from "@/components/MotionProvider";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -34,10 +35,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={manrope.variable}>
       <body className="flex min-h-screen flex-col bg-bg text-text pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <BottomBar />
+        <MotionProvider>
+          <Header />
+          <main className="flex-1 overflow-x-clip">{children}</main>
+          <Footer />
+          <BottomBar />
+        </MotionProvider>
       </body>
     </html>
   );
