@@ -1,6 +1,6 @@
 export const site = {
   name: "T&T Motion",
-  SITE_URL: "https://ttmotion.example",
+  SITE_URL: "https://ttmotion.ttmotion.workers.dev",
   messenger: "https://m.me/ttmotionbd",
   facebook: "https://facebook.com/ttmotionbd",
   contactFormUrl:
