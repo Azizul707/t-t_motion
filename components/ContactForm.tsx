@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -25,6 +25,15 @@ export function ContactForm() {
   const [website, setWebsite] = useState(""); // honeypot
   const [status, setStatus] = useState<Status>("idle");
   const [errorText, setErrorText] = useState("");
+
+  useEffect(() => {
+    const planParam = new URLSearchParams(window.location.search).get("plan");
+    if (!planParam) return;
+    const matchIdx = site.prices.findIndex((p) => p.id === planParam);
+    if (matchIdx >= 0) {
+      setVideos(videoOptions[matchIdx]);
+    }
+  }, []);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

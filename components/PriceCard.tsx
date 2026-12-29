@@ -1,6 +1,7 @@
-import { site } from "@/lib/site";
+import Link from "next/link";
 
 interface PriceCardProps {
+  id: string;
   name: string;
   price: string;
   note: string;
@@ -9,6 +10,7 @@ interface PriceCardProps {
 }
 
 export function PriceCard({
+  id,
   name,
   price,
   note,
@@ -26,14 +28,13 @@ export function PriceCard({
         {price}
       </p>
       <p className="mt-3 flex-1 text-base text-muted">{note}</p>
-      <a
-        href={site.messenger}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        href={`/contact?plan=${id}#send-message`}
+        prefetch={false}
         className={`mt-6 w-full ${highlight ? "btn-primary" : "btn-secondary"}`}
       >
         {cta}
-      </a>
+      </Link>
     </div>
   );
 }

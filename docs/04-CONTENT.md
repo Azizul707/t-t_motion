@@ -1,6 +1,6 @@
 # Website copy
 
-Use this text as written. Lines marked `Button:` are buttons. All "Message" buttons open https://m.me/ttmotionbd.
+Use this text as written. Lines marked `Button:` are buttons. All "Message" buttons open https://m.me/ttmotionbd. Pricing card buttons link to `/contact?plan=<id>#send-message` with the plan pre-selected.
 
 ## Shared
 - Nav: Home, Services, Portfolio, Pricing, Contact

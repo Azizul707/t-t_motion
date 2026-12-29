@@ -54,7 +54,10 @@ export default function ContactPage() {
       </section>
 
       {/* 2. Contact form (Google Sheet backend) */}
-      <section className="border-t border-border/60 py-16 md:py-28">
+      <section
+        id="send-message"
+        className="scroll-mt-20 border-t border-border/60 py-16 md:py-28"
+      >
         <div className="container-site max-w-3xl">
           <Reveal>
             <h2 className="text-[28px] leading-[1.2] font-bold tracking-tight text-text md:text-[40px]">

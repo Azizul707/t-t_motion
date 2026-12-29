@@ -73,6 +73,7 @@ export default function PricingPage() {
             {site.prices.map((plan, idx) => (
               <Reveal key={plan.id} delay={idx * 0.08} className="h-full">
                 <PriceCard
+                  id={plan.id}
                   name={plan.name}
                   price={plan.price}
                   note={plan.note}
