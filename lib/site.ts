@@ -3,7 +3,9 @@ export const site = {
   SITE_URL: "https://ttmotion.example",
   messenger: "https://m.me/ttmotionbd",
   facebook: "https://facebook.com/ttmotionbd",
-  contactFormUrl: process.env.NEXT_PUBLIC_CONTACT_SHEET_URL ?? "",
+  contactFormUrl:
+    process.env.NEXT_PUBLIC_CONTACT_SHEET_URL ||
+    "https://script.google.com/macros/s/AKfycbwklE4rOOlNe85s5k1Y7MhxBeSTskZsEPE31piVyL24h89iMrHT54QeJa31MRT2pSfj-Q/exec",
   tagline: "AI product ad videos for online brands.",
   defaultTitle: "T&T Motion | AI Product Ad Videos",
   defaultDescription:
