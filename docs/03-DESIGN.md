@@ -16,6 +16,14 @@ Dark, clean, premium. Gold is an accent, not a fill for large areas.
 
 Text on a gold button is #060606.
 
+## Background texture
+- Base color stays `#060606`.
+- Soft gold radial glows (`rgba(230,194,114,0.05` to `0.09)`): one top right behind the hero (`0.085`), one lower left (`0.065`), and one lower right (`0.06`).
+- Very fine inline SVG noise film grain (`opacity: 0.035`, `180px` tile, seamless stitch).
+- CSS only on `body::before` and `body::after` with `position: absolute; inset: 0; z-index: -1; pointer-events: none;` inside `body` (`position: relative; isolation: isolate;`).
+- No image files, no new packages, no animation on the background, and no `background-attachment: fixed`.
+- Cards (`#121211`) and videos remain solid above the texture.
+
 ## Type
 Manrope through `next/font`. H1 36px mobile, 60px desktop. Body 16px minimum, line height 1.6.
 

@@ -26,6 +26,16 @@ H2: Sound familiar?
 - **Shoots take time.** One video can take many days.
 - **People scroll past.** Simple posts are easy to miss. Orders stay low.
 
+### Why us
+H2: Why buy from T&T Motion
+- **Moving product scenes, not text slides.** Your product looks like the star.
+- **Your product is checked.** We compare frames with your photos.
+- **A hook in the first 3 seconds.** It gives people a reason to stay.
+- **A question caption.** It invites comments.
+- **Honest samples.** Sample work is marked SAMPLE.
+- **A fair price.** Full video from 1,500 Tk.
+- Open to brands in any country.
+
 ### Solution
 H2: We make the whole video
 Text: You do not need an editor or a studio.
@@ -40,6 +50,26 @@ Text: You do not need an editor or a studio.
 H2: Sample videos
 Text: These are samples we made to show our work. They are not client work.
 Button: View portfolio
+
+### Compare
+H2: Compare your options
+Columns: Cheap AI video seller | Big agency | T&T Motion
+- Price for one video: Around 450-1,000 Tk | From around 35,000 Tk | 1,500 Tk
+- What you get: Often text slides | Depends on the package | Moving product scenes, voiceover, subtitles, music, sound design
+- Product accuracy: AI may change your product | Ask them | Checked against your photos
+- Best for: Very small budget | Large campaigns and real shoots | Online brands that want regular ads
+Note: Other prices are our estimate, December 2026. Services differ by seller. Ask before you buy.
+
+### Simple math
+H2: Simple math
+Text: Video price ÷ your profit on one sale = sales needed to cover the video.
+For one 1,500 Tk video:
+- Profit 1,500 Tk per sale: 1 extra sale
+- Profit 750 Tk per sale: 2 extra sales
+- Profit 500 Tk per sale: 3 extra sales
+- Profit 300 Tk per sale: 5 extra sales
+Note: This is an example, not a promise. Ad spend is not included.
+Button: Message us
 
 ### How it works
 H2: How it works

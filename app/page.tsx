@@ -19,54 +19,88 @@ const problems = [
   },
 ] as const;
 
-const solutionItems = [
+const singleVideoPrice = site.prices[0].price;
+
+const whyUsItems = [
   {
-    label: "Script",
-    icon: (
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h5" />
-    ),
+    title: "Moving product scenes, not text slides.",
+    body: "Your product looks like the star.",
   },
   {
-    label: "Visuals",
-    icon: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m10 9 5 3-5 3V9Z" />
-      </>
-    ),
+    title: "Your product is checked.",
+    body: "We compare frames with your photos.",
   },
   {
-    label: "Voiceover",
-    icon: (
-      <>
-        <rect x="9" y="2" width="6" height="12" rx="3" />
-        <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8" />
-      </>
-    ),
+    title: "A hook in the first 3 seconds.",
+    body: "It gives people a reason to stay.",
   },
   {
-    label: "Subtitles",
-    icon: (
-      <>
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="M6 12h4m4 0h4M6 16h8m4 0h0" />
-      </>
-    ),
+    title: "A question caption.",
+    body: "It invites comments.",
   },
   {
-    label: "Music",
-    icon: (
-      <>
-        <path d="M9 18V5l12-2v13" />
-        <circle cx="6" cy="18" r="3" />
-        <circle cx="18" cy="16" r="3" />
-      </>
-    ),
+    title: "Honest samples.",
+    body: "Sample work is marked SAMPLE.",
   },
   {
-    label: "Sound design",
-    icon: <path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4" />,
+    title: "A fair price.",
+    body: `Full video from ${singleVideoPrice}.`,
   },
+] as const;
+
+const compareRows = [
+  {
+    label: "Price for one video",
+    cheap: "Around 450-1,000 Tk",
+    agency: "From around 35,000 Tk",
+    tt: singleVideoPrice,
+  },
+  {
+    label: "What you get",
+    cheap: "Often text slides",
+    agency: "Depends on the package",
+    tt: "Moving product scenes, voiceover, subtitles, music, sound design",
+  },
+  {
+    label: "Product accuracy",
+    cheap: "AI may change your product",
+    agency: "Ask them",
+    tt: "Checked against your photos",
+  },
+  {
+    label: "Best for",
+    cheap: "Very small budget",
+    agency: "Large campaigns and real shoots",
+    tt: "Online brands that want regular ads",
+  },
+] as const;
+
+const compareMobileCards = [
+  {
+    id: "tt",
+    name: "T&T Motion",
+    highlight: true,
+    values: compareRows.map((row) => ({ label: row.label, value: row.tt })),
+  },
+  {
+    id: "cheap",
+    name: "Cheap AI video seller",
+    highlight: false,
+    values: compareRows.map((row) => ({ label: row.label, value: row.cheap })),
+  },
+  {
+    id: "agency",
+    name: "Big agency",
+    highlight: false,
+    values: compareRows.map((row) => ({ label: row.label, value: row.agency })),
+  },
+] as const;
+
+const mathRows = [
+  { profit: `Profit ${singleVideoPrice} per sale:`, result: "1 extra sale" },
+  { profit: "Profit 750 Tk per sale:", result: "2 extra sales" },
+  { profit: "Profit 500 Tk per sale:", result: "3 extra sales" },
+  { profit: "Profit 300 Tk per sale:", result: "5 extra sales" },
 ] as const;
 
 const steps = [
@@ -171,42 +205,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Solution */}
+      {/* 3. Why us */}
       <section className="border-t border-border/60 py-16 md:py-28">
         <div className="container-site">
           <Reveal>
             <h2 className="text-[28px] leading-[1.2] font-bold tracking-tight text-text md:text-[40px]">
-              We make the whole video
+              Why buy from T&amp;T Motion
             </h2>
-            <p className="mt-3 text-base text-muted md:text-lg">
-              You do not need an editor or a studio.
-            </p>
           </Reveal>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:mt-10 md:gap-6">
-            {solutionItems.map((item, idx) => (
-              <Reveal key={item.label} delay={idx * 0.08} className="h-full">
-                <div className="card-hover flex h-full flex-col gap-3 rounded-2xl border border-border bg-surface p-5 md:p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg text-gold">
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      {item.icon}
-                    </svg>
-                  </span>
-                  <p className="text-base font-semibold text-text">
-                    {item.label}
-                  </p>
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-10 lg:grid-cols-3 md:gap-6">
+            {whyUsItems.map((item, idx) => (
+              <Reveal key={item.title} delay={idx * 0.08} className="h-full">
+                <div className="card-hover h-full rounded-2xl border border-border bg-surface p-6">
+                  <h3 className="text-lg font-bold text-text">{item.title}</h3>
+                  <p className="mt-2 text-base text-muted">{item.body}</p>
                 </div>
               </Reveal>
             ))}
+            <Reveal
+              delay={whyUsItems.length * 0.08}
+              className="sm:col-span-2 lg:col-span-3"
+            >
+              <div className="card-hover rounded-2xl border border-gold/40 bg-surface px-6 py-5 sm:text-center">
+                <p className="text-base font-semibold text-gold md:text-lg">
+                  Open to brands in any country.
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -246,7 +271,193 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. How it works */}
+      {/* 5. Compare */}
+      <section className="border-t border-border/60 py-16 md:py-28">
+        <div className="container-site">
+          <Reveal>
+            <h2 className="text-[28px] leading-[1.2] font-bold tracking-tight text-text md:text-[40px]">
+              Compare your options
+            </h2>
+          </Reveal>
+
+          {/* Mobile: 3 stacked cards, T&T Motion first with gold border */}
+          <div className="mt-8 space-y-4 md:hidden">
+            {compareMobileCards.map((card, idx) => (
+              <Reveal key={card.id} delay={idx * 0.08}>
+                <div
+                  className={`card-hover rounded-2xl border bg-surface p-5 ${
+                    card.highlight ? "border-gold" : "border-border"
+                  }`}
+                >
+                  <h3
+                    className={`text-lg font-bold ${
+                      card.highlight ? "text-gold" : "text-text"
+                    }`}
+                  >
+                    {card.name}
+                  </h3>
+                  <dl className="mt-4 divide-y divide-border/80">
+                    {card.values.map((row) => (
+                      <div key={row.label} className="py-3 first:pt-0 last:pb-0">
+                        <dt className="text-sm text-muted">{row.label}</dt>
+                        <dd
+                          className={`mt-1 text-base ${
+                            card.highlight && row.label === "Price for one video"
+                              ? "font-bold text-gold"
+                              : "font-medium text-text"
+                          }`}
+                        >
+                          {row.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Desktop: comparison table */}
+          <Reveal className="mt-10 hidden md:block">
+            <div className="rounded-2xl bg-surface">
+              <table className="w-full border-separate border-spacing-0 text-left">
+                <thead>
+                  <tr>
+                    <th
+                      scope="col"
+                      className="w-[22%] rounded-tl-2xl border-t border-b border-l border-border px-6 py-5 text-sm font-semibold text-muted"
+                    >
+                      <span className="sr-only">Option</span>
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[24%] border-t border-b border-border px-6 py-5 text-base font-bold text-text"
+                    >
+                      Cheap AI video seller
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[24%] border-t border-b border-border px-6 py-5 text-base font-bold text-text"
+                    >
+                      Big agency
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[30%] rounded-tr-2xl border-t border-r border-b border-l border-t-gold border-r-gold border-l-gold border-b-gold/40 bg-gold/[0.06] px-6 py-5 text-base font-bold text-gold"
+                    >
+                      T&amp;T Motion
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {compareRows.map((row, idx) => {
+                    const isLast = idx === compareRows.length - 1;
+                    const rowBorder = isLast
+                      ? "border-b border-border"
+                      : "border-b border-border/80";
+                    return (
+                      <tr key={row.label}>
+                        <th
+                          scope="row"
+                          className={`border-l border-border px-6 py-5 align-top text-sm font-semibold text-muted ${rowBorder} ${
+                            isLast ? "rounded-bl-2xl" : ""
+                          }`}
+                        >
+                          {row.label}
+                        </th>
+                        <td
+                          className={`px-6 py-5 align-top text-base text-muted ${rowBorder}`}
+                        >
+                          {row.cheap}
+                        </td>
+                        <td
+                          className={`px-6 py-5 align-top text-base text-muted ${rowBorder}`}
+                        >
+                          {row.agency}
+                        </td>
+                        <td
+                          className={`border-r border-l border-r-gold border-l-gold bg-gold/[0.06] px-6 py-5 align-top text-base ${
+                            isLast
+                              ? "rounded-br-2xl border-b border-b-gold"
+                              : "border-b border-b-gold/25"
+                          } ${
+                            row.label === "Price for one video"
+                              ? "font-bold text-gold"
+                              : "font-medium text-text"
+                          }`}
+                        >
+                          {row.tt}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+
+          <Reveal className="mt-5">
+            <p className="text-sm leading-[1.6] text-muted">
+              Other prices are our estimate, December 2026. Services differ by
+              seller. Ask before you buy.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. Simple math */}
+      <section className="border-t border-border/60 py-16 md:py-28">
+        <div className="container-site">
+          <Reveal>
+            <h2 className="text-[28px] leading-[1.2] font-bold tracking-tight text-text md:text-[40px]">
+              Simple math
+            </h2>
+            <p className="mt-3 max-w-2xl text-base text-muted md:text-lg">
+              Video price ÷ your profit on one sale = sales needed to cover the
+              video.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.08} className="mt-8 max-w-2xl md:mt-10">
+            <div className="rounded-2xl border border-border bg-surface p-6 md:p-8">
+              <p className="text-base font-bold text-text md:text-lg">
+                For one {singleVideoPrice} video:
+              </p>
+              <ul className="mt-4 divide-y divide-border/80">
+                {mathRows.map((row) => (
+                  <li
+                    key={row.profit}
+                    className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                  >
+                    <span className="text-base text-muted">{row.profit}</span>
+                    <span className="text-base font-bold tabular-nums text-gold sm:text-lg">
+                      {row.result}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16} className="mt-5">
+            <p className="text-sm leading-[1.6] text-muted">
+              This is an example, not a promise. Ad spend is not included.
+            </p>
+            <div className="mt-8">
+              <a
+                href={site.messenger}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary w-full sm:w-auto"
+              >
+                Message us
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 7. How it works */}
       <section className="border-t border-border/60 py-16 md:py-28">
         <div className="container-site">
           <Reveal>
@@ -274,7 +485,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Price summary */}
+      {/* 8. Price summary */}
       <section className="border-t border-border/60 py-16 md:py-28">
         <div className="container-site">
           <Reveal>
@@ -308,7 +519,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Final call */}
+      {/* 9. Final call */}
       <section className="border-t border-border/60 py-16 md:py-28">
         <div className="container-site">
           <Reveal>

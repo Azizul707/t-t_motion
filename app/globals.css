@@ -20,6 +20,8 @@
   }
 
   body {
+    position: relative;
+    isolation: isolate;
     background-color: #060606;
     color: #F5F1E8;
     font-family: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
@@ -27,6 +29,45 @@
     line-height: 1.6;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Soft gold radial glows behind all content (CSS only, no fixed attachment) */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        ellipse 680px 560px at 88% 240px,
+        rgba(230, 194, 114, 0.085),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 620px 540px at 6% 42%,
+        rgba(230, 194, 114, 0.065),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 660px 560px at 94% 78%,
+        rgba(230, 194, 114, 0.06),
+        transparent 70%
+      );
+    background-repeat: no-repeat;
+  }
+
+  /* Fine inline SVG film grain over the page background */
+  body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
   }
 
   :focus-visible {

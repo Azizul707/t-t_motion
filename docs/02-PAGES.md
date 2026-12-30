@@ -10,11 +10,13 @@ Routes: `/`, `/services`, `/portfolio`, `/pricing`, `/contact`, and a simple 404
 ## Home `/`
 1. Hero with one sample video
 2. Problem (3 cards)
-3. Solution (6 items in a grid)
+3. Why us (7 points)
 4. Samples (3 videos)
-5. How it works (3 steps)
-6. Price summary (3 cards)
-7. Final call to action
+5. Compare (3 columns desktop, stacked cards mobile)
+6. Simple math (example break-even table)
+7. How it works (3 steps)
+8. Price summary (3 cards)
+9. Final call to action
 
 ## Services `/services`
 1. Intro
