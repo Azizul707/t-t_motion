@@ -18,6 +18,58 @@ export const metadata: Metadata = {
   },
 };
 
+const pricingTiers = [
+  {
+    id: "one",
+    name: "Starter Reels Ad",
+    price: "1,200 Tk",
+    priceSuffix: "/ video",
+    subPrice: "4-Video Pack: 4,000 Tk (1,000 Tk/video)",
+    note: "Best for quick product tests and regular posting.",
+    features: [
+      "15–20 sec scroll-stopping Reels ad",
+      "Hook + product showcase + offer/CTA",
+      "Short script, voiceover (or bold text), music & subtitles",
+      "9:16 format · 48-hr delivery · 1 revision",
+    ],
+    cta: "Order Starter Ad",
+    highlight: false,
+  },
+  {
+    id: "three",
+    name: "Full Commercial Ad",
+    badge: "MOST POPULAR",
+    price: "1,800 Tk",
+    priceSuffix: "/ video",
+    subPrice: "3-Video Pack: 4,800 Tk · Monthly (4): 6,000 Tk",
+    note: "Built for Meta ads to clearly explain benefits and drive sales.",
+    features: [
+      "25–30 sec full scripted commercial",
+      "Hook + 2–3 key benefits + trust points + strong CTA",
+      "Pro Bangla/English voiceover, custom SFX & subtitles",
+      "Clean brand end-card · 48–72 hr delivery · 2 revisions",
+    ],
+    cta: "Book Commercial Ad",
+    highlight: true,
+  },
+  {
+    id: "monthly",
+    name: "Brand Hero Film",
+    price: "3,000 Tk",
+    priceSuffix: "/ video",
+    subPrice: "Collection Launch Pack (3 Films): 7,500 Tk",
+    note: "For high-ticket, bridal, and flagship product launches.",
+    features: [
+      "30–45 sec custom brand story & multi-angle details",
+      "Premium Bangla/English voiceover & custom soundscape",
+      "Logo & color-matched signature end-card",
+      "Dual format (9:16 + 4:5) · 3–4 day delivery · 2 revisions",
+    ],
+    cta: "Start Hero Film",
+    highlight: false,
+  },
+] as const;
+
 const terms = [
   "Pay 50% in advance. We confirm when the rest is due before we start.",
   "1 video takes 3 days after we get your advance and photos.",
@@ -64,21 +116,26 @@ export default function PricingPage() {
             </Reveal>
             <Reveal hero delay={0.18}>
               <p className="mt-5 text-base text-muted md:text-lg">
-                Clear prices. 50% advance. 2 revisions for each video.
+                Clear, transparent packages for every stage of your brand. 50%
+                advance to book your slot.
               </p>
             </Reveal>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
-            {site.prices.map((plan, idx) => (
+          <div className="mt-10 grid grid-cols-1 gap-7 md:mt-12 lg:grid-cols-3 lg:gap-6">
+            {pricingTiers.map((plan, idx) => (
               <Reveal key={plan.id} delay={idx * 0.08} className="h-full">
                 <PriceCard
                   id={plan.id}
                   name={plan.name}
                   price={plan.price}
+                  priceSuffix={plan.priceSuffix}
+                  subPrice={plan.subPrice}
                   note={plan.note}
+                  features={plan.features}
+                  badge={"badge" in plan ? plan.badge : undefined}
                   cta={plan.cta}
-                  highlight={plan.id === "three"}
+                  highlight={plan.highlight}
                 />
               </Reveal>
             ))}
@@ -86,8 +143,8 @@ export default function PricingPage() {
 
           <Reveal className="mt-8">
             <p className="text-base text-muted">
-              Every plan: script, visuals, voiceover, subtitles, music, sound
-              design.
+              No physical shoot required — crafted directly from your product
+              photos. Watermarked preview before final payment.
             </p>
           </Reveal>
         </div>
